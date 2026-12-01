@@ -215,7 +215,14 @@
   var params = new URLSearchParams(window.location.search);
   var slug = params.get('attraction') || DATA.items[0].slug;
   var item = DATA.items.filter(function (i) { return i.slug === slug; })[0] || DATA.items[0];
-  var qty = Math.max(1, Math.min(10, Number(params.get('qty')) || 1));
+  var pricing = DATA.ticketPricing(item.price);
+  var legacyQty = Math.max(1, Math.min(10, Number(params.get('qty')) || 1));
+  var counts = {
+    adult: params.has('adults') ? Math.max(0, Math.min(9, Number(params.get('adults')) || 0)) : legacyQty,
+    child: Math.max(0, Math.min(9, Number(params.get('children')) || 0)),
+    infant: Math.max(0, Math.min(9, Number(params.get('infants')) || 0))
+  };
+  if (counts.adult + counts.child + counts.infant === 0) counts.adult = 1;
 
   document.title = 'Select Tickets - ' + item.name + ' - OneCity';
   document.getElementById('breadcrumbAttraction').textContent = item.name;
@@ -283,7 +290,6 @@
   var selectedTime = params.get('time');
   if (timeSlots.indexOf(selectedTime) === -1) selectedTime = timeSlots[0];
 
-  var qtyValue = qty;
   var guideLang = params.get('guide') && GUIDE_LANGS.indexOf(params.get('guide')) !== -1 ? params.get('guide') : GUIDE_LANGS[0];
 
   // ---- Step numbering (guide language step only appears for guided experiences) ----
@@ -362,13 +368,18 @@
           '<div><h2>Select Quantity</h2><p>Choose how many tickets you need</p></div>' +
         '</div>' +
       '</div>' +
-      '<div class="qty-stepper">' +
-        '<span class="qty-stepper-label">Tickets &middot; &pound;' + item.price + ' pp</span>' +
-        '<div class="qty-stepper-control">' +
-          '<button type="button" class="qty-stepper-btn" id="qtyMinus" aria-label="Decrease quantity">&minus;</button>' +
-          '<span class="qty-stepper-value" id="qtyValue">' + qtyValue + '</span>' +
-          '<button type="button" class="qty-stepper-btn" id="qtyPlus" aria-label="Increase quantity">+</button>' +
-        '</div>' +
+      '<div class="qty-stepper-group">' +
+        DATA.ticketTypes.map(function (t) {
+          return '<div class="qty-stepper">' +
+            '<span class="qty-stepper-title"><span class="qty-stepper-label">' + t.label + '</span>' +
+              '<span class="qty-stepper-sub">' + t.ageLabel + ' &middot; &pound;' + pricing[t.key].toLocaleString() + '</span></span>' +
+            '<div class="qty-stepper-control">' +
+              '<button type="button" class="qty-stepper-btn" data-type="' + t.key + '" data-action="minus" aria-label="Decrease ' + t.label.toLowerCase() + '">&minus;</button>' +
+              '<span class="qty-stepper-value" data-qty="' + t.key + '">' + counts[t.key] + '</span>' +
+              '<button type="button" class="qty-stepper-btn" data-type="' + t.key + '" data-action="plus" aria-label="Increase ' + t.label.toLowerCase() + '">+</button>' +
+            '</div>' +
+          '</div>';
+        }).join('') +
       '</div>' +
     '</div>' +
 
@@ -485,15 +496,19 @@
   renderTimeSlots();
 
   // ---- Quantity ----
-  document.getElementById('qtyMinus').addEventListener('click', function () {
-    qtyValue = Math.max(1, qtyValue - 1);
-    document.getElementById('qtyValue').textContent = qtyValue;
-    renderSummary();
-  });
-  document.getElementById('qtyPlus').addEventListener('click', function () {
-    qtyValue = Math.min(10, qtyValue + 1);
-    document.getElementById('qtyValue').textContent = qtyValue;
-    renderSummary();
+  function totalQty() { return counts.adult + counts.child + counts.infant; }
+  document.querySelectorAll('.qty-stepper-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var type = btn.dataset.type;
+      if (btn.dataset.action === 'plus') {
+        if (counts[type] < 9 && totalQty() < 10) counts[type] += 1;
+      } else {
+        var min = (type === 'adult' && counts.child + counts.infant > 0) ? 1 : 0;
+        if (counts[type] > min) counts[type] -= 1;
+      }
+      document.querySelector('.qty-stepper-value[data-qty="' + type + '"]').textContent = counts[type];
+      renderSummary();
+    });
   });
 
   // ---- Guide language ----
@@ -504,7 +519,7 @@
 
   // ---- Order summary ----
   function renderSummary() {
-    var subtotal = item.price * qtyValue;
+    var subtotal = counts.adult * pricing.adult + counts.child * pricing.child + counts.infant * pricing.infant;
     var fee = Math.round(subtotal * 0.03 * 100) / 100;
     var total = Math.round((subtotal + fee) * 100) / 100;
 
@@ -535,7 +550,10 @@
       ) : '') +
 
       '<div class="order-summary-price">' +
-        '<div class="order-summary-price-row"><span>Group (' + qtyValue + ' &times; &pound;' + item.price.toLocaleString() + ')</span><span>&pound;' + subtotal.toLocaleString() + '</span></div>' +
+        DATA.ticketTypes.map(function (t) {
+          if (!counts[t.key]) return '';
+          return '<div class="order-summary-price-row"><span>' + t.label + ' (' + counts[t.key] + ' &times; &pound;' + pricing[t.key].toLocaleString() + ')</span><span>&pound;' + (counts[t.key] * pricing[t.key]).toLocaleString() + '</span></div>';
+        }).join('') +
         '<div class="order-summary-price-row"><span>Booking Fee</span><span>&pound;' + fee.toFixed(2) + '</span></div>' +
         '<div class="order-summary-total"><span>Total</span><span>&pound;' + total.toFixed(2) + '</span></div>' +
       '</div>' +
@@ -544,7 +562,8 @@
 
     document.getElementById('nextBtn').addEventListener('click', function () {
       var p = new URLSearchParams({
-        attraction: slug, date: selectedDate, time: selectedTime, qty: qtyValue, guide: guideLang
+        attraction: slug, date: selectedDate, time: selectedTime,
+        adults: counts.adult, children: counts.child, infants: counts.infant, qty: totalQty(), guide: guideLang
       });
       window.location.href = 'attraction-guest-details.html?' + p.toString();
     });

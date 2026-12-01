@@ -271,11 +271,27 @@
     }
   ];
 
+  var TICKET_TYPES = [
+    { key: 'adult', label: 'Adults', ageLabel: 'Age 16+', rate: 1 },
+    { key: 'child', label: 'Children', ageLabel: 'Age 4-15', rate: 0.75 },
+    { key: 'infant', label: 'Infants', ageLabel: 'Up to 3 yrs', rate: 0 }
+  ];
+
+  function ticketPricing(adultPrice) {
+    var prices = {};
+    TICKET_TYPES.forEach(function (t) {
+      prices[t.key] = adultPrice ? Math.round(adultPrice * t.rate) : 0;
+    });
+    return prices;
+  }
+
   global.ATTRACTIONS_DATA = {
     items: ATTRACTIONS,
     categories: CATEGORIES,
     features: FEATURES,
     durations: DURATIONS,
-    ratings: RATINGS
+    ratings: RATINGS,
+    ticketTypes: TICKET_TYPES,
+    ticketPricing: ticketPricing
   };
 })(window);

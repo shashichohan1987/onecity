@@ -3080,6 +3080,13 @@ button { font-family: inherit; cursor: pointer; }
 .qty-stepper-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 .qty-stepper-value { font-family: var(--font-sans); font-weight: 600; font-size: 15px; color: var(--navy); min-width: 16px; text-align: center; }
 
+.qty-stepper-group { display: flex; flex-direction: column; margin-bottom: 16px; }
+.qty-stepper-group .qty-stepper { padding: 16px 0; border-bottom: 1px solid rgba(10, 45, 80, 0.1); margin-bottom: 0; }
+.qty-stepper-group .qty-stepper:first-child { padding-top: 0; }
+.qty-stepper-group .qty-stepper:last-child { border-bottom: none; padding-bottom: 0; }
+.qty-stepper-title { display: flex; flex-direction: column; gap: 2px; }
+.qty-stepper-sub { font-size: 13px; font-weight: 400; color: rgba(10, 45, 80, 0.55); }
+
 .attraction-nobooking-note { background: var(--white); border: 1px dashed rgba(10, 45, 80, 0.25); border-radius: var(--radius-md); padding: 16px; font-size: 13px; line-height: 1.6; color: rgba(10, 45, 80, 0.75); margin-bottom: 16px; }
 
 .attraction-map-link { display: inline-flex; align-items: center; gap: 6px; color: var(--blue); font-size: 13px; font-weight: 500; }

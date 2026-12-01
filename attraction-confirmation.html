@@ -294,7 +294,14 @@
   var item = DATA.items.filter(function (i) { return i.slug === slug; })[0] || DATA.items[0];
   var date = params.get('date') || '';
   var time = params.get('time') || '';
-  var qty = Math.max(1, Number(params.get('qty')) || 1);
+  var pricing = DATA.ticketPricing(item.price);
+  var counts = {
+    adult: Math.max(0, Number(params.get('adults')) || 0),
+    child: Math.max(0, Number(params.get('children')) || 0),
+    infant: Math.max(0, Number(params.get('infants')) || 0)
+  };
+  if (counts.adult + counts.child + counts.infant === 0) counts.adult = Math.max(1, Number(params.get('qty')) || 1);
+  var qty = counts.adult + counts.child + counts.infant;
   var email = params.get('email') || '';
 
   function isGuided() { return item.features.indexOf('guided') !== -1; }
@@ -334,7 +341,7 @@
       '<p class="confirm-voucher-code">Code: <strong>ONECITY10</strong></p>' +
     '</div>';
 
-  var subtotal = item.price * qty;
+  var subtotal = counts.adult * pricing.adult + counts.child * pricing.child + counts.infant * pricing.infant;
   var fee = Math.round(subtotal * 0.03 * 100) / 100;
   var total = Math.round((subtotal + fee) * 100) / 100;
   document.getElementById('priceTotal').textContent = '£' + total.toFixed(2);

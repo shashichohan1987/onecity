@@ -259,7 +259,14 @@
   var item = DATA.items.filter(function (i) { return i.slug === slug; })[0] || DATA.items[0];
   var date = params.get('date') || '';
   var time = params.get('time') || '';
-  var qty = Math.max(1, Number(params.get('qty')) || 1);
+  var pricing = DATA.ticketPricing(item.price);
+  var counts = {
+    adult: Math.max(0, Number(params.get('adults')) || 0),
+    child: Math.max(0, Number(params.get('children')) || 0),
+    infant: Math.max(0, Number(params.get('infants')) || 0)
+  };
+  if (counts.adult + counts.child + counts.infant === 0) counts.adult = Math.max(1, Number(params.get('qty')) || 1);
+  var qty = counts.adult + counts.child + counts.infant;
   var guideLang = params.get('guide') || 'English - Human tour guide';
   var guestName = params.get('name') || '';
   var guestEmail = params.get('email') || '';
@@ -278,7 +285,7 @@
   document.getElementById('breadcrumbAttraction').href = 'attraction-detail.html?' + new URLSearchParams({ attraction: slug }).toString();
   if (guestName) document.getElementById('cardName').value = guestName;
 
-  var subtotal = item.price * qty;
+  var subtotal = counts.adult * pricing.adult + counts.child * pricing.child + counts.infant * pricing.infant;
   var fee = Math.round(subtotal * 0.03 * 100) / 100;
   var total = Math.round((subtotal + fee) * 100) / 100;
 
@@ -309,7 +316,10 @@
     ) : '') +
 
     '<div class="order-summary-price">' +
-      '<div class="order-summary-price-row"><span>Group (' + qty + ' &times; &pound;' + item.price.toLocaleString() + ')</span><span>&pound;' + subtotal.toLocaleString() + '</span></div>' +
+      DATA.ticketTypes.map(function (t) {
+        if (!counts[t.key]) return '';
+        return '<div class="order-summary-price-row"><span>' + t.label + ' (' + counts[t.key] + ' &times; &pound;' + pricing[t.key].toLocaleString() + ')</span><span>&pound;' + (counts[t.key] * pricing[t.key]).toLocaleString() + '</span></div>';
+      }).join('') +
       '<div class="order-summary-price-row"><span>Booking Fee</span><span>&pound;' + fee.toFixed(2) + '</span></div>' +
       '<div class="order-summary-total"><span>Total</span><span>&pound;' + total.toFixed(2) + '</span></div>' +
     '</div>';
@@ -333,7 +343,7 @@
     e.preventDefault();
     if (!this.reportValidity()) return;
     var p = new URLSearchParams({
-      attraction: slug, date: date, time: time, qty: qty, guide: guideLang, name: guestName, email: guestEmail
+      attraction: slug, date: date, time: time, adults: counts.adult, children: counts.child, infants: counts.infant, qty: qty, guide: guideLang, name: guestName, email: guestEmail
     });
     window.location.href = 'attraction-confirmation.html?' + p.toString();
   });

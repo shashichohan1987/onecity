@@ -133,28 +133,37 @@
   <section class="confirm-summary">
     <h2 class="section-title">Booking Summary</h2>
     <div class="confirm-summary-card">
-      <div class="confirm-summary-top">
-        <div class="confirm-summary-hotel">
-          <img id="summaryImg" src="" alt="">
-          <div>
-            <h3 id="summaryName">Fixture name</h3>
-            <p id="summaryAddress">Venue</p>
-          </div>
-        </div>
-        <div class="guest-summary-dates confirm-summary-dates">
-          <div>
-            <span class="guest-summary-label">Date</span>
-            <p class="guest-summary-date" id="summaryDate">18 Sep 2026</p>
-          </div>
-          <div>
-            <span class="guest-summary-label">Kick-off</span>
-            <p class="guest-summary-date" id="summaryTime">10:30 AM</p>
-          </div>
-        </div>
+      <div class="confirm-summary-head">
+        <span class="confirm-summary-badge" id="summaryBadge">&mdash;</span>
+        <h3 id="summaryName">Fixture name</h3>
       </div>
 
-      <p class="guest-summary-stay" id="summaryStay">2 Tickets</p>
-      <p class="guest-summary-room" id="summaryTicketType"></p>
+      <div class="confirm-detail-rows">
+        <div class="order-summary-row">
+          <span class="order-summary-row-icon" id="iconName"></span>
+          <div style="flex:1;"><p class="order-summary-row-label">Name</p><p class="order-summary-row-value" id="rowName">&mdash;</p></div>
+        </div>
+        <div class="order-summary-row">
+          <span class="order-summary-row-icon" id="iconCompetition"></span>
+          <div style="flex:1;"><p class="order-summary-row-label">Tournament/League</p><p class="order-summary-row-value" id="rowCompetition">&mdash;</p></div>
+        </div>
+        <div class="order-summary-row">
+          <span class="order-summary-row-icon" id="iconVenue"></span>
+          <div style="flex:1;"><p class="order-summary-row-label">Venue</p><p class="order-summary-row-value" id="rowVenue">&mdash;</p></div>
+        </div>
+        <div class="order-summary-row">
+          <span class="order-summary-row-icon" id="iconPerformance"></span>
+          <div style="flex:1;"><p class="order-summary-row-label">Performance</p><p class="order-summary-row-value" id="rowPerformance">&mdash;</p></div>
+        </div>
+        <div class="order-summary-row">
+          <span class="order-summary-row-icon" id="iconTicketCount"></span>
+          <div style="flex:1;"><p class="order-summary-row-label">Number of Tickets</p><p class="order-summary-row-value" id="rowTicketCount">&mdash;</p></div>
+        </div>
+        <div class="order-summary-row" style="border-bottom:none;">
+          <span class="order-summary-row-icon" id="iconTicketCategory"></span>
+          <div style="flex:1;"><p class="order-summary-row-label">Ticket Category</p><p class="order-summary-row-value" id="rowTicketCategory">&mdash;</p></div>
+        </div>
+      </div>
 
       <div class="confirm-total-box">
         <div>
@@ -167,27 +176,13 @@
     </div>
   </section>
 
-  <section class="confirm-contact">
-    <div class="confirm-contact-grid">
-      <div>
-        <h2 class="section-title">Venue</h2>
-        <div class="confirm-contact-card">
-          <p id="meetingPointLine"></p>
-          <a href="#" id="mapLink" target="_blank" rel="noopener" class="btn btn--outline-navy btn--sm">Open in Maps</a>
-        </div>
-      </div>
-      <div>
-        <h2 class="section-title">Vouchers</h2>
-        <div class="confirm-voucher-card" id="voucherCard"></div>
-      </div>
-    </div>
-  </section>
-
   <section class="newsletter-band">
     <div class="newsletter-band-inner">
-      <p>Become a OneCity Insider: exclusive event alerts, dining perks and City guides &mdash; straight to your inbox.</p>
+      <div class="newsletter-band-text">
+        <h2>Become a OneCity VIP</h2>
+        <p>Exclusive event offers, dining perks and City guides &mdash; straight to your inbox.</p>
+      </div>
       <form class="newsletter-form newsletter-form--stacked" onsubmit="return false;">
-        <input type="text" placeholder="First name" aria-label="First name">
         <input type="email" placeholder="Email address" aria-label="Email address">
         <button type="submit" class="btn btn--outline-white btn--sm">Subscribe
           <svg viewBox="0 0 26 11" fill="none" stroke="currentColor" stroke-width="1.4"><line x1="0" y1="5.5" x2="25" y2="5.5"/><polyline points="18,0.5 25,5.5 18,10.5"/></svg>
@@ -223,35 +218,6 @@
       <button type="button" class="scroll-btn" data-target="showsScroll" data-dir="1" aria-label="Scroll right">
         <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="0" y1="8" x2="39" y2="8"/><polyline points="31,1 39,8 31,15"/></svg>
       </button>
-    </div>
-  </section>
-
-  <section class="discover">
-    <div class="section-head">
-      <h2 class="section-title">Discover more near <span id="discoverName">your fixture</span></h2>
-      <a href="sports.html" class="btn btn--outline-navy btn--sm">See All <span class="arrow">&rarr;</span></a>
-    </div>
-    <div class="tile-scroll tile-scroll--cards">
-      <a class="discover-card" href="https://onecitylondon.com/article/where-to-get-the-best-views-of-london/">
-        <img src="assets/img/discover-views.jpg" alt="Where to get the best views of London">
-        <h4>Where to get the best views of London</h4>
-        <p>Historic architecture and towering skyscrapers form London's beautiful skyline &mdash; here's where to see it, all from the Square Mile.</p>
-      </a>
-      <a class="discover-card" href="https://onecitylondon.com/article/rooftop-bars-and-restaurants-city-of-london/">
-        <img src="assets/img/guide-rooftop.jpg" alt="Rooftop Bars and Restaurants in the City of London">
-        <h4>Rooftop Bars and Restaurants in the City of London</h4>
-        <p>Wind down afterwards with a drink above the rooftops of the Square Mile.</p>
-      </a>
-      <a class="discover-card" href="https://onecitylondon.com/article/restaurants-in-city-of-london/">
-        <img src="assets/img/discover-restaurants.jpg" alt="19 of the best restaurants to eat in the City of London">
-        <h4>19 of the best restaurants to eat in the City of London</h4>
-        <p>Savor the flavors of the City of London with our guide to 19 of the best restaurants nearby.</p>
-      </a>
-      <a class="discover-card" href="https://onecitylondon.com/article/hidden-gems-city-of-london/">
-        <img src="assets/img/discover-hidden.jpg" alt="10 hidden gems in the City of London for you to explore!">
-        <h4>10 hidden gems in the City of London for you to explore!</h4>
-        <p>A treasure trail of hidden gems to find in just one square mile &ndash; the Square Mile.</p>
-      </a>
     </div>
   </section>
 
@@ -319,6 +285,11 @@
 <script>
 (function () {
   var CLOCK_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>';
+  var PERSON_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>';
+  var TROPHY_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4a3 3 0 0 0 3 4"/><path d="M17 5h3a3 3 0 0 1-3 4"/><line x1="12" y1="14" x2="12" y2="17"/><path d="M9 20h6"/><path d="M10 17h4v1a2 2 0 0 1-2 2 2 2 0 0 1-2-2z"/></svg>';
+  var PIN_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.6 7-11.5A7 7 0 0 0 5 9.5C5 14.4 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>';
+  var CALENDAR_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
+  var TICKET_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/></svg>';
 
   var STAYS = [
     { name: 'Hyde London City', area: 'Blackfriars, City of London', img: 'assets/img/hotel-hyde.jpg', desc: 'A contemporary hotel moments from the Thames, with a relaxed bar and lounge at its heart.', price: '&pound;219', href: 'hotel-detail.html?hotel=hyde-london-city' },
@@ -364,6 +335,7 @@
   if (counts.adult + counts.child + counts.concession === 0) counts.adult = Math.max(1, Number(params.get('qty')) || 1);
   var qty = counts.adult + counts.child + counts.concession;
   var email = params.get('email') || '';
+  var guestName = params.get('name') || '';
 
   function formatDateLabel(dateStr) {
     var parts = dateStr.split('-').map(Number);
@@ -371,18 +343,35 @@
     return dt.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
   }
 
+  function formatPerformanceLabel(dateStr, timeStr) {
+    var parts = dateStr.split('-').map(Number);
+    var dt = new Date(parts[0], parts[1] - 1, parts[2]);
+    var weekday = dt.toLocaleDateString('en-GB', { weekday: 'long' });
+    var dayMonthYear = dt.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    var timeParts = timeStr.split(':').map(Number);
+    var hour = timeParts[0], suffix = hour >= 12 ? 'PM' : 'AM';
+    var hour12 = hour % 12 === 0 ? 12 : hour % 12;
+    var time12 = hour12 + ':' + String(timeParts[1]).padStart(2, '0') + ' ' + suffix;
+    return weekday + ', ' + dayMonthYear + ', ' + time12;
+  }
+
   document.title = 'Booking Confirmed - ' + item.name + ' - OneCity';
-  document.getElementById('summaryImg').src = item.img;
-  document.getElementById('summaryImg').alt = item.name;
   document.getElementById('summaryName').textContent = item.name;
-  document.getElementById('summaryAddress').textContent = item.venueAddress;
-  document.getElementById('summaryDate').textContent = formatDateLabel(item.date);
-  document.getElementById('summaryTime').textContent = item.time;
-  document.getElementById('summaryStay').textContent = qty + ' Ticket' + (qty > 1 ? 's' : '');
-  document.getElementById('summaryTicketType').textContent = cat.label;
-  document.getElementById('discoverName').textContent = item.name;
-  document.getElementById('meetingPointLine').textContent = item.venueAddress;
-  document.getElementById('mapLink').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.venueAddress);
+  document.getElementById('summaryBadge').textContent = item.badge || item.competitionLabel || '';
+
+  document.getElementById('iconName').innerHTML = PERSON_ICON;
+  document.getElementById('iconCompetition').innerHTML = TROPHY_ICON;
+  document.getElementById('iconVenue').innerHTML = PIN_ICON;
+  document.getElementById('iconPerformance').innerHTML = CALENDAR_ICON;
+  document.getElementById('iconTicketCount').innerHTML = TICKET_ICON;
+  document.getElementById('iconTicketCategory').innerHTML = TICKET_ICON;
+
+  document.getElementById('rowName').textContent = guestName || '—';
+  document.getElementById('rowCompetition').textContent = item.competitionLabel || '—';
+  document.getElementById('rowVenue').textContent = item.venueAddress;
+  document.getElementById('rowPerformance').textContent = formatPerformanceLabel(item.date, item.time);
+  document.getElementById('rowTicketCount').textContent = qty;
+  document.getElementById('rowTicketCategory').textContent = cat.label;
 
   document.getElementById('staysVenueName').textContent = item.venue;
   document.getElementById('showsVenueName').textContent = item.venue;
@@ -409,15 +398,6 @@
   if (email) {
     document.getElementById('confirmEmailLine').innerHTML = 'A confirmation email will be sent to <strong>' + email + '</strong> once your booking is processed.';
   }
-
-  document.getElementById('voucherCard').innerHTML = '' +
-    '<h4>' + item.name + '</h4>' +
-    '<p class="guest-room-rate">' + item.venueAddress + '</p>' +
-    '<div class="confirm-voucher-highlight">' +
-      '<span class="confirm-voucher-label">Welcome offer</span>' +
-      '<p>Sign up to OneCity Insider for 10% off your next sports booking in London.</p>' +
-      '<p class="confirm-voucher-code">Code: <strong>ONECITY10</strong></p>' +
-    '</div>';
 
   var subtotal = counts.adult * pricing.adult + counts.child * pricing.child + counts.concession * pricing.concession;
   var fee = Math.round(subtotal * 0.03 * 100) / 100;

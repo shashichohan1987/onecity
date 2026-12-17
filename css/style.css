@@ -614,6 +614,25 @@ button { font-family: inherit; cursor: pointer; }
   max-width: 340px;
 }
 
+.newsletter-band-text h2 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 1.28;
+  color: var(--white);
+  margin: 0 0 10px;
+  max-width: 340px;
+}
+.newsletter-band-text p {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  max-width: 320px;
+}
+
 .newsletter-form {
   display: flex;
   align-items: flex-end;
@@ -2428,6 +2447,14 @@ button { font-family: inherit; cursor: pointer; }
   border-radius: var(--radius-lg);
   padding: 28px 32px;
 }
+.confirm-summary-head { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+.confirm-summary-head h3 { font-family: var(--font-sans); font-weight: 600; font-size: 20px; color: var(--navy); margin: 0; }
+.confirm-summary-badge { font-family: var(--font-sans); font-weight: 600; font-size: 11px; letter-spacing: 0.03em; text-transform: uppercase; color: var(--white); background: var(--teal); padding: 5px 12px; border-radius: 999px; }
+.confirm-detail-rows { margin-bottom: 4px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+.confirm-detail-rows .order-summary-row-value { font-size: 14px; }
+@media (min-width: 768px) {
+  .confirm-detail-rows .order-summary-row:nth-last-child(-n+2) { border-bottom: none; }
+}
 .confirm-summary-top {
   display: flex;
   align-items: flex-start;
@@ -3384,6 +3411,11 @@ button { font-family: inherit; cursor: pointer; }
 }
 .order-summary-notice svg { flex: 0 0 auto; margin-top: 1px; color: var(--navy); }
 
+.event-restrictions-box { background: #fff; border: 1px solid rgba(10, 45, 80, 0.1); border-radius: var(--radius-lg); padding: 20px; margin-top: 16px; }
+.event-restrictions-box h3 { font-family: var(--font-sans); font-size: 15px; font-weight: 700; color: var(--navy); margin: 0 0 10px; }
+.event-restrictions-box ul { margin: 0; padding-left: 18px; font-size: 12.5px; color: rgba(10, 45, 80, 0.7); line-height: 1.55; }
+.event-restrictions-box li + li { margin-top: 6px; }
+
 .details-checkbox { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: rgba(10, 45, 80, 0.75); line-height: 1.5; }
 .details-checkbox input { accent-color: var(--navy); width: 16px; height: 16px; margin-top: 2px; flex: 0 0 auto; }
 
@@ -3572,6 +3604,7 @@ button { font-family: inherit; cursor: pointer; }
   .guest-summary-dates { grid-template-columns: 1fr; }
   .confirm-info-grid { grid-template-columns: 1fr; }
   .confirm-contact-grid { grid-template-columns: 1fr; gap: 32px; }
+  .confirm-detail-rows { grid-template-columns: 1fr; }
   .confirm-summary-top { flex-direction: column; }
   .confirm-summary-dates { width: 100%; }
   .confirm-total-box { flex-direction: column; align-items: flex-start; gap: 8px; }

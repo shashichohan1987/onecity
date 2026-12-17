@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="Generic seating plan">
+  <rect width="1200" height="420" fill="#F3EEE4"/>
+  <ellipse cx="600" cy="210" rx="560" ry="192" fill="#0A2D50"/>
+  <ellipse cx="600" cy="210" rx="460" ry="152" fill="#1A6AFF" opacity="0.85"/>
+  <ellipse cx="600" cy="210" rx="350" ry="112" fill="#2BB8A6"/>
+  <ellipse cx="600" cy="210" rx="240" ry="74" fill="#F3EEE4"/>
+  <ellipse cx="600" cy="210" rx="240" ry="74" fill="none" stroke="#2E7D46" stroke-width="2.5"/>
+  <rect x="490" y="170" width="220" height="80" fill="none" stroke="#2E7D46" stroke-width="2.5"/>
+  <line x1="600" y1="170" x2="600" y2="250" stroke="#2E7D46" stroke-width="2.5"/>
+  <circle cx="600" cy="210" r="24" fill="none" stroke="#2E7D46" stroke-width="2.5"/>
+  <text x="600" y="58" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF" letter-spacing="2">HOSPITALITY</text>
+  <text x="600" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF" letter-spacing="2">UPPER TIER</text>
+  <text x="600" y="152" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#0A2D50" letter-spacing="2">LOWER TIER</text>
+</svg>

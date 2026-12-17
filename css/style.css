@@ -52,6 +52,7 @@ button { font-family: inherit; cursor: pointer; }
   transition: background 0.25s, color 0.25s, border-color 0.25s;
   white-space: nowrap;
 }
+.btn[hidden] { display: none; }
 
 .btn--outline-navy {
   border-color: var(--navy);
@@ -1830,6 +1831,19 @@ button { font-family: inherit; cursor: pointer; }
   aspect-ratio: 4 / 3;
 }
 .result-card-img img { width: 100%; height: 100%; object-fit: cover; }
+.result-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  border-radius: var(--radius-md);
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(160deg, var(--navy) 0%, var(--navy-logo) 100%);
+  color: var(--yellow);
+}
+.result-card-icon svg { width: 30px; height: 30px; }
+.result-card-icon span { font-size: 11px; font-weight: 600; color: var(--white); text-transform: uppercase; letter-spacing: 0.03em; }
 .result-card-body { display: flex; flex-direction: column; justify-content: center; }
 .result-card-body h3 {
   display: flex;
@@ -2644,6 +2658,15 @@ button { font-family: inherit; cursor: pointer; }
   font-size: 13px;
   margin: 0;
 }
+.gallery-lightbox-credit {
+  position: absolute;
+  bottom: 24px;
+  right: 28px;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 11px;
+  margin: 0;
+}
+.attraction-photo-credit { font-size: 11px; color: rgba(10, 45, 80, 0.4); margin: -8px 0 16px; }
 
 .show-header-text { padding-top: 8px; }
 .show-header-venue {
@@ -2666,6 +2689,32 @@ button { font-family: inherit; cursor: pointer; }
 .show-header-rating { display: flex; align-items: center; gap: 8px; font-size: 14px; color: rgba(10, 45, 80, 0.7); margin: 0 0 16px; }
 .show-header-rating .hotel-stars { margin: 0; }
 .show-header-tag { font-size: 15px; color: rgba(10, 45, 80, 0.75); margin: 0 0 24px; max-width: 480px; }
+
+.sport-detail-title {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  line-height: 1.15;
+  color: var(--navy);
+  margin: 0 0 18px;
+}
+.sport-detail-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14.5px;
+  color: rgba(10, 45, 80, 0.75);
+  margin: 0 0 12px;
+}
+.sport-detail-meta svg { flex: 0 0 auto; color: var(--blue); }
+.sport-detail-meta a { color: var(--blue); font-weight: 500; margin-left: 2px; }
+.venue-map { margin: 18px 0 0; }
+.venue-map__frame {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(10, 45, 80, 0.1);
+}
+.venue-map__img { display: block; width: 100%; height: auto; }
+.venue-map__caption { font-size: 12.5px; color: rgba(10, 45, 80, 0.6); margin: 8px 0 0; }
 .show-poster-badge {
   position: absolute;
   top: 16px;
@@ -2710,6 +2759,62 @@ button { font-family: inherit; cursor: pointer; }
 .show-ticket-widget { background: var(--cream); }
 .show-ticket-widget h3 { font-family: var(--font-serif); font-size: 22px; color: var(--navy); margin: 0 0 4px; }
 .show-ticket-widget-name { font-size: 13px; color: rgba(10, 45, 80, 0.65); margin: 0 0 20px; }
+.widget-category-list { list-style: none; padding: 0; margin: -8px 0 20px; }
+.widget-category-list li { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid rgba(10, 45, 80, 0.1); }
+.widget-category-list li:last-child { border-bottom: none; }
+.widget-category-dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; }
+.widget-category-label { font-size: 13px; color: var(--navy); flex: 1; }
+.widget-category-price { font-size: 13px; font-weight: 600; color: var(--navy); }
+
+.ticket-filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 18px; }
+.ticket-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--white);
+  border: 1px solid rgba(10, 45, 80, 0.18);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--navy);
+  cursor: default;
+}
+.ticket-filter-btn svg { width: 10px; height: 10px; flex: 0 0 auto; }
+.ticket-panel-scroll { display: flex; flex-direction: column; gap: 14px; max-height: 440px; overflow-y: auto; padding-right: 2px; }
+.ticket-panel-card { background: var(--white); border-radius: var(--radius-md); padding: 16px; }
+.ticket-panel-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.ticket-panel-card-top h4 { font-family: var(--font-sans); font-weight: 600; font-size: 14.5px; color: var(--navy); margin: 0; }
+.ticket-panel-card-price { font-family: var(--font-sans); font-weight: 700; font-size: 15px; color: var(--navy); white-space: nowrap; }
+.ticket-panel-card-price span { font-weight: 500; font-size: 11px; color: rgba(10, 45, 80, 0.55); }
+.ticket-panel-tag {
+  display: inline-block;
+  background: rgba(26, 106, 255, 0.08);
+  color: var(--blue);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin: 0;
+}
+.ticket-panel-card-mid { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.ticket-panel-qty { display: flex; align-items: center; gap: 10px; }
+.ticket-panel-qty .qty-stepper-btn { width: 26px; height: 26px; font-size: 14px; }
+.ticket-panel-qty .qty-stepper-value { font-size: 14px; min-width: 14px; }
+.ticket-panel-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ticket-panel-avail { font-size: 12px; color: rgba(10, 45, 80, 0.6); }
+.ticket-panel-subtotal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: rgba(10, 45, 80, 0.65);
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(10, 45, 80, 0.15);
+}
+.ticket-panel-subtotal span:last-child { font-weight: 600; color: var(--navy); }
 
 .show-calendar { margin-bottom: 16px; }
 .show-calendar-header {
@@ -3047,6 +3152,60 @@ button { font-family: inherit; cursor: pointer; }
 .attraction-card .promo-card-footer { padding-top: 14px; }
 .attractions-empty { grid-column: 1 / -1; padding: 40px 0; text-align: center; }
 
+/* ---------- Sport card (text-first, no thumbnail) ---------- */
+
+.sport-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid rgba(10, 45, 80, 0.1);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 22px 22px 20px;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.sport-card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(10, 45, 80, 0.18); }
+.sport-card-cat {
+  align-self: flex-start;
+  background: rgba(26, 106, 255, 0.08);
+  color: var(--blue);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin: 0 0 14px;
+}
+.sport-card h3 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--navy);
+  margin: 0 0 12px;
+}
+.sport-card h3 a { color: inherit; text-decoration: none; }
+.sport-card h3 a:hover { text-decoration: underline; }
+.sport-card-meta {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgba(10, 45, 80, 0.7);
+  margin: 0 0 8px;
+}
+.sport-card-meta svg { width: 15px; height: 15px; flex: 0 0 auto; margin-top: 1px; color: var(--blue); }
+.sport-card .promo-card-footer { padding-top: 14px; margin-top: auto; }
+.tile-scroll--cards .sport-card { flex: 0 0 300px; }
+@media (max-width: 767px) {
+  .tile-scroll--cards .sport-card { flex-basis: 82%; min-width: 230px; }
+}
+
 /* ---------- Attraction detail ---------- */
 
 .incl-excl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 720px; }
@@ -3211,9 +3370,74 @@ button { font-family: inherit; cursor: pointer; }
 .order-summary-total span:first-child { font-weight: 700; font-size: 15px; color: var(--navy); }
 .order-summary-total span:last-child { font-family: var(--font-serif); font-weight: 700; font-size: 21px; color: var(--navy); }
 .order-summary-btn { width: 100%; justify-content: center; margin-top: 20px; }
+.order-summary-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: rgba(253, 229, 43, 0.18);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 12.5px;
+  color: var(--navy);
+  line-height: 1.45;
+  margin-top: 16px;
+}
+.order-summary-notice svg { flex: 0 0 auto; margin-top: 1px; color: var(--navy); }
 
 .details-checkbox { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: rgba(10, 45, 80, 0.75); line-height: 1.5; }
 .details-checkbox input { accent-color: var(--navy); width: 16px; height: 16px; margin-top: 2px; flex: 0 0 auto; }
+
+/* ---------- Attendees details ---------- */
+.attendees-box {
+  background: rgba(26, 106, 255, 0.05);
+  border: 1.5px dashed rgba(26, 106, 255, 0.28);
+  border-radius: var(--radius-lg);
+  padding: 40px 24px;
+  text-align: center;
+}
+.attendees-box-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--blue);
+  margin: 0 auto 16px;
+}
+.attendees-box p { font-size: 14px; color: rgba(10, 45, 80, 0.7); margin: 0 0 2px; }
+.attendees-box p.attendees-box-sub { margin: 0 0 18px; }
+.attendee-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 18px; }
+.attendee-row {
+  background: var(--cream);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  position: relative;
+}
+.attendee-row-label { grid-column: 1 / -1; font-size: 13px; font-weight: 600; color: var(--navy); margin: 0 0 -2px; }
+.attendee-row-remove {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  border: none;
+  background: none;
+  color: rgba(10, 45, 80, 0.5);
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* ---------- E-Ticket info ---------- */
+.eticket-info-box { background: var(--cream); border-radius: var(--radius-md); padding: 22px; }
+.eticket-info-box h4 { display: flex; align-items: center; gap: 8px; font-family: var(--font-sans); font-size: 14.5px; font-weight: 600; color: var(--navy); margin: 0 0 8px; }
+.eticket-info-box h4 + h4 { margin-top: 20px; }
+.eticket-info-box h4 svg { color: var(--blue); }
+.eticket-info-box p { font-size: 13.5px; color: rgba(10, 45, 80, 0.7); line-height: 1.55; margin: 0; }
 
 /* ---------- Responsive ---------- */
 
@@ -3265,7 +3489,8 @@ button { font-family: inherit; cursor: pointer; }
   .seat-page-body { grid-template-columns: 1fr; }
   .seat-summary-card { position: static; order: -1; }
   .ticket-checkout-inner { grid-template-columns: 1fr; }
-  .order-summary { position: static; order: -1; }
+  .ticket-checkout-main { order: 1; }
+  .order-summary { position: static; order: 2; }
   .attractions-hero { height: 400px; }
   .attractions-hero-content { padding: 0 24px 32px; }
   .attractions-hero-content h1 { font-size: 32px; }
@@ -3342,6 +3567,7 @@ button { font-family: inherit; cursor: pointer; }
   .hotel-rate-price { text-align: left; }
   .hotel-facility-grid { grid-template-columns: 1fr; }
   .guest-form-row { grid-template-columns: 1fr; }
+  .attendee-row { grid-template-columns: 1fr; }
   .payment-form-row { grid-template-columns: 1fr; }
   .guest-summary-dates { grid-template-columns: 1fr; }
   .confirm-info-grid { grid-template-columns: 1fr; }

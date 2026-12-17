@@ -409,6 +409,60 @@
     });
   }
 
+  function nearbyPool() {
+    return [].concat(
+      HOTELS.map(function (h) { return { lat: h.lat, lng: h.lng, kind: 'hotels', name: h.name }; }),
+      RESTAURANTS.map(function (r) { return { lat: r.lat, lng: r.lng, kind: 'restaurants', name: r.name }; }),
+      SHOWS.map(function (s) { return { lat: s.lat, lng: s.lng, kind: 'shows', name: s.name }; }),
+      VENUES.map(function (v) { return { lat: v.lat, lng: v.lng, kind: 'venues', name: v.name }; })
+    );
+  }
+
+  function nearbyItems(lat, lng, radiusDeg) {
+    return nearbyPool().filter(function (p) {
+      var dLat = p.lat - lat, dLng = p.lng - lng;
+      return Math.sqrt(dLat * dLat + dLng * dLng) <= radiusDeg;
+    });
+  }
+
+  // Non-interactive "Things to do near X" map teaser for any venue/hotel with known coordinates,
+  // used on the booking confirmation pages. Shows a centre pin plus any nearby City of London
+  // hotels/restaurants/shows/venues within range; clicking opens the address in Google Maps.
+  function initVenuePreview(selector, opts) {
+    var el = typeof selector === 'string' ? document.querySelector(selector) : selector;
+    if (!el || !w.L || !opts || typeof opts.lat !== 'number' || typeof opts.lng !== 'number') return;
+    var canvas = el.querySelector('.map-preview-canvas');
+    var map = L.map(canvas, {
+      zoomSnap: 0.25,
+      dragging: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false,
+      keyboard: false, touchZoom: false, zoomControl: false, attributionControl: true
+    });
+    addTiles(map);
+
+    L.marker([opts.lat, opts.lng], { icon: venueIcon('venues', 'centre', VENUE_SVG), keyboard: false, interactive: false }).addTo(map);
+    var nearby = nearbyItems(opts.lat, opts.lng, opts.radiusDeg || 0.03);
+    var extra = (opts.extraMarkers || []).filter(function (p) { return typeof p.lat === 'number' && typeof p.lng === 'number'; });
+    nearby.concat(extra).forEach(function (p) {
+      L.marker([p.lat, p.lng], { icon: venueIcon(p.kind, p.name), keyboard: false, interactive: false }).addTo(map);
+    });
+
+    if (extra.length) {
+      var bounds = L.latLngBounds([[opts.lat, opts.lng]].concat(nearby.concat(extra).map(function (p) { return [p.lat, p.lng]; })));
+      map.fitBounds(bounds, { padding: [36, 36] });
+    } else {
+      map.setView([opts.lat, opts.lng], opts.zoom || 15);
+    }
+
+    var mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(opts.mapsQuery || opts.lat + ',' + opts.lng);
+    var link = el.querySelector('[data-map-link]');
+    if (link) { link.href = mapsUrl; link.target = '_blank'; link.rel = 'noopener'; }
+
+    el.addEventListener('click', function (e) {
+      if (e.target.closest('.leaflet-control-attribution, [data-map-link]')) return;
+      window.open(mapsUrl, '_blank', 'noopener');
+    });
+  }
+
   w.CityMap = {
     HOTELS: HOTELS,
     RESTAURANTS: RESTAURANTS,
@@ -431,6 +485,7 @@
     venueIcon: venueIcon,
     addCentreMarker: addCentreMarker,
     hotelBounds: hotelBounds,
-    initPreviews: initPreviews
+    initPreviews: initPreviews,
+    initVenuePreview: initVenuePreview
   };
 })(window);

@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -143,12 +144,12 @@
         </div>
         <div class="guest-summary-dates confirm-summary-dates">
           <div>
-            <span class="guest-summary-label">Check-in</span>
+            <span class="guest-summary-label"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Check-in</span>
             <p class="guest-summary-date" id="summaryCheckin">26 Aug 2026</p>
             <span class="guest-summary-time">From 15:00</span>
           </div>
           <div>
-            <span class="guest-summary-label">Check-out</span>
+            <span class="guest-summary-label"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Check-out</span>
             <p class="guest-summary-date" id="summaryCheckout">27 Aug 2026</p>
             <span class="guest-summary-time">Until 11:00</span>
           </div>
@@ -158,19 +159,20 @@
       <p class="guest-summary-stay" id="summaryStay">Stay: 1 Room, 1 Night, 2 Adults</p>
       <p class="guest-summary-room" id="summaryRoomNames"></p>
 
-      <div class="confirm-total-box">
-        <div>
-          <span class="confirm-total-label">Total Price</span>
-          <span class="guest-price-incl">(Includes taxes and charges)</span>
-        </div>
-        <span class="confirm-total-value" id="priceTotal">&pound;0</span>
+      <div class="order-summary-price">
+        <div class="order-summary-price-row"><span>Price</span><span id="priceSubtotal">&pound;0</span></div>
+        <div class="order-summary-price-row"><span>Transaction fee</span><span id="priceFee">&pound;0</span></div>
+        <div class="order-summary-total"><span>Total Price</span><span id="priceTotal">&pound;0</span></div>
       </div>
-      <p class="guest-price-incl" id="vatNote">Includes 12% taxes &amp; charges</p>
     </div>
   </section>
 
   <section class="confirm-contact">
     <div class="confirm-contact-grid">
+      <div>
+        <h2 class="section-title">Special &amp; Accessibility Request</h2>
+        <div class="confirm-contact-card" id="specialRequestCard"></div>
+      </div>
       <div>
         <h2 class="section-title">Contact Property</h2>
         <div class="confirm-contact-card">
@@ -179,18 +181,16 @@
           <a href="mailto:reservations@onecitylondon.com" class="btn btn--outline-navy btn--sm">Send Message</a>
         </div>
       </div>
-      <div>
-        <h2 class="section-title">Vouchers</h2>
-        <div class="confirm-voucher-card" id="voucherCard"></div>
-      </div>
     </div>
   </section>
 
   <section class="newsletter-band">
     <div class="newsletter-band-inner">
-      <p>Become a OneCity Insider: exclusive event alerts, dining perks and City guides &mdash; straight to your inbox.</p>
+      <div class="newsletter-band-text">
+        <h2>Become a OneCity VIP</h2>
+        <p>Exclusive hotel offers, dining perks and City guides &mdash; straight to your inbox.</p>
+      </div>
       <form class="newsletter-form newsletter-form--stacked" onsubmit="return false;">
-        <input type="text" placeholder="First name" aria-label="First name">
         <input type="email" placeholder="Email address" aria-label="Email address">
         <button type="submit" class="btn btn--outline-white btn--sm">Subscribe
           <svg viewBox="0 0 26 11" fill="none" stroke="currentColor" stroke-width="1.4"><line x1="0" y1="5.5" x2="25" y2="5.5"/><polyline points="18,0.5 25,5.5 18,10.5"/></svg>
@@ -199,33 +199,121 @@
     </div>
   </section>
 
-  <section class="discover">
+  <section class="promo-section map-section" id="nearby-map">
     <div class="section-head">
-      <h2 class="section-title">Discover more near <span id="discoverHotelName">your hotel</span></h2>
-      <a href="https://onecitylondon.com/guides/" class="btn btn--outline-navy btn--sm">See All <span class="arrow">&rarr;</span></a>
+      <div class="section-head-text">
+        <h2 class="section-title">Things to do near <span id="mapHotelName"></span></h2>
+        <p class="promo-section-text">See what&rsquo;s nearby before you check in &mdash; shows, restaurants and more around the hotel.</p>
+      </div>
     </div>
-    <div class="tile-scroll tile-scroll--cards">
-      <a class="discover-card" href="https://onecitylondon.com/article/where-to-get-the-best-views-of-london/">
-        <img src="assets/img/discover-views.jpg" alt="Where to get the best views of London">
-        <h4>Where to get the best views of London</h4>
-        <p>Historic architecture and towering skyscrapers form London's beautiful skyline &mdash; here's where to see it, all from the Square Mile.</p>
+    <div class="map-preview-wrap">
+      <div class="map-preview" id="venueMapPreview">
+        <div class="map-preview-canvas" aria-hidden="true"></div>
+        <a class="btn btn--filled-navy map-preview-btn" data-map-link href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>
+          Show on map
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="promo-section" id="nearby-shows">
+    <div class="section-head">
+      <div class="section-head-text">
+        <h2 class="section-title">Shows near <span id="showsVenueName"></span></h2>
+        <p class="promo-section-text">Make a full day of it with theatre, live music and gallery openings nearby.</p>
+      </div>
+      <a href="shows.html" class="btn btn--outline-navy btn--sm">View all shows <span class="arrow">&rarr;</span></a>
+    </div>
+    <div class="tile-scroll tile-scroll--cards tile-scroll--bleed" id="showsScroll"></div>
+    <div class="scroll-controls">
+      <button type="button" class="scroll-btn" data-target="showsScroll" data-dir="-1" aria-label="Scroll left">
+        <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="40" y1="8" x2="1" y2="8"/><polyline points="9,1 1,8 9,15"/></svg>
+      </button>
+      <button type="button" class="scroll-btn" data-target="showsScroll" data-dir="1" aria-label="Scroll right">
+        <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="0" y1="8" x2="39" y2="8"/><polyline points="31,1 39,8 31,15"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="promo-section promo-section--cream" id="nearby-sports">
+    <div class="section-head">
+      <div class="section-head-text">
+        <h2 class="section-title">Sports events near <span id="sportsVenueName"></span></h2>
+        <p class="promo-section-text">Catch a match while you&rsquo;re in town &mdash; fixtures playing near this hotel.</p>
+      </div>
+      <a href="sports.html" class="btn btn--outline-navy btn--sm">View all sports <span class="arrow">&rarr;</span></a>
+    </div>
+    <div class="tile-scroll tile-scroll--cards tile-scroll--bleed" id="sportsScroll"></div>
+    <div class="scroll-controls">
+      <button type="button" class="scroll-btn" data-target="sportsScroll" data-dir="-1" aria-label="Scroll left">
+        <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="40" y1="8" x2="1" y2="8"/><polyline points="9,1 1,8 9,15"/></svg>
+      </button>
+      <button type="button" class="scroll-btn" data-target="sportsScroll" data-dir="1" aria-label="Scroll right">
+        <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="0" y1="8" x2="39" y2="8"/><polyline points="31,1 39,8 31,15"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="promo-section" id="nearby-dining">
+    <div class="section-head">
+      <div class="section-head-text">
+        <h2 class="section-title">Restaurants near <span id="diningVenueName"></span></h2>
+        <p class="promo-section-text">Restaurants and bars just a short stroll away &mdash; a good shout for dinner tonight.</p>
+      </div>
+      <a href="book-city.html#restaurants" class="btn btn--outline-navy btn--sm">View all restaurants <span class="arrow">&rarr;</span></a>
+    </div>
+
+    <div class="bento-grid">
+      <a class="bento-card bento-card--lg" href="book-city.html#restaurants">
+        <img src="assets/img/guide-rooftop.jpg" alt="Duck &amp; Waffle">
+        <span class="promo-badge">Rooftop Views</span>
+        <div class="bento-card-body">
+          <p class="promo-card-tag">Bishopsgate &middot; British</p>
+          <h3>Duck &amp; Waffle</h3>
+          <p class="promo-card-desc">40 floors up with panoramic City views &mdash; open around the clock for brunch, dinner and everything between.</p>
+          <div class="promo-card-footer">
+            <div class="promo-card-price"><span class="from">From</span><span class="amount">&pound;45</span><span class="unit">pp</span></div>
+            <span class="btn btn--filled-navy btn--sm">Reserve a table</span>
+          </div>
+        </div>
       </a>
-      <a class="discover-card" href="https://onecitylondon.com/article/rooftop-bars-and-restaurants-city-of-london/">
-        <img src="assets/img/guide-rooftop.jpg" alt="Rooftop Bars and Restaurants in the City of London">
-        <h4>Rooftop Bars and Restaurants in the City of London</h4>
-        <p>Wind down after check-in with a drink above the rooftops of the Square Mile.</p>
+      <a class="bento-card" href="book-city.html#restaurants">
+        <img src="assets/img/discover-restaurants.jpg" alt="Sushisamba London">
+        <span class="promo-badge">Popular Pick</span>
+        <div class="bento-card-body">
+          <p class="promo-card-tag">Heron Tower &middot; Japanese-Brazilian</p>
+          <h4>Sushisamba London</h4>
+          <div class="promo-card-footer">
+            <div class="promo-card-price"><span class="from">From</span><span class="amount">&pound;55</span><span class="unit">pp</span></div>
+            <span class="btn btn--outline-white btn--sm">Reserve</span>
+          </div>
+        </div>
       </a>
-      <a class="discover-card" href="https://onecitylondon.com/article/restaurants-in-city-of-london/">
-        <img src="assets/img/discover-restaurants.jpg" alt="19 of the best restaurants to eat in the City of London">
-        <h4>19 of the best restaurants to eat in the City of London</h4>
-        <p>Savor the flavors of the City of London with our guide to 19 of the best restaurants nearby.</p>
-      </a>
-      <a class="discover-card" href="https://onecitylondon.com/article/hidden-gems-city-of-london/">
-        <img src="assets/img/discover-hidden.jpg" alt="10 hidden gems in the City of London for you to explore!">
-        <h4>10 hidden gems in the City of London for you to explore!</h4>
-        <p>A treasure trail of hidden gems to find in just one square mile &ndash; the Square Mile.</p>
+      <a class="bento-card" href="book-city.html#restaurants">
+        <img src="assets/img/cat-food-drink.jpg" alt="The Ned">
+        <span class="promo-badge">Editor&rsquo;s Choice</span>
+        <div class="bento-card-body">
+          <p class="promo-card-tag">Poultry &middot; Brasserie &amp; Bar</p>
+          <h4>The Ned</h4>
+          <div class="promo-card-footer">
+            <div class="promo-card-price"><span class="from">From</span><span class="amount">&pound;40</span><span class="unit">pp</span></div>
+            <span class="btn btn--outline-white btn--sm">Reserve</span>
+          </div>
+        </div>
       </a>
     </div>
+  </section>
+
+  <section class="promo-section promo-section--cream" id="nearby-attractions">
+    <div class="section-head">
+      <div class="section-head-text">
+        <h2 class="section-title">Attractions near <span id="attractionsVenueName"></span></h2>
+        <p class="promo-section-text">Landmarks and experiences within easy reach, worth adding to your trip.</p>
+      </div>
+      <a href="attractions.html" class="btn btn--outline-navy btn--sm">View all attractions <span class="arrow">&rarr;</span></a>
+    </div>
+    <div class="attraction-grid" id="attractionsGrid"></div>
   </section>
 
 </main>
@@ -288,8 +376,23 @@
 </footer>
 
 <script src="js/main.js"></script>
+<script src="js/sports-data.js?v=2"></script>
+<script src="js/attractions-data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="js/city-map.js?v=11"></script>
 <script>
 (function () {
+  var TROPHY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4a3 3 0 0 0 3 4"/><path d="M17 5h3a3 3 0 0 1-3 4"/><line x1="12" y1="14" x2="12" y2="17"/><path d="M9 20h6"/><path d="M10 17h4v1a2 2 0 0 1-2 2 2 2 0 0 1-2-2z"/></svg>';
+  var PIN_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.6 7-11.5A7 7 0 0 0 5 9.5C5 14.4 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>';
+  var CLOCK_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>';
+
+  var SHOWS = [
+    { name: 'Barbican Centre', badge: 'Iconic Venue', area: 'Barbican &middot; Theatre &amp; Concerts', img: 'assets/img/book-shows.png', dates: 'Multiple dates this week', price: '&pound;20', unit: 'pp', href: 'show-detail.html?show=barbican-centre' },
+    { name: 'LSO St Luke&rsquo;s', badge: 'Live Music', area: 'Old Street &middot; Classical &amp; Contemporary', img: 'assets/img/cat-arts-culture.jpg', dates: 'Next concert: Friday 7:30pm', price: '&pound;15', unit: 'pp', href: 'show-detail.html?show=lso-st-lukes' },
+    { name: 'Guildhall School of Music &amp; Drama', badge: 'Rising Talent', area: 'Barbican &middot; Student &amp; Guest Performances', img: 'assets/img/guide-art.jpg', dates: 'Nightly performances', price: '&pound;12', unit: 'pp', href: 'show-detail.html?show=guildhall-school' },
+    { name: 'Milton Court Concert Hall', badge: 'Intimate Setting', area: 'Barbican &middot; Recitals &amp; Chamber Music', img: 'assets/img/guide-evening.jpg', dates: 'This weekend only', price: '&pound;18', unit: 'pp', href: 'show-detail.html?show=milton-court' }
+  ];
+
   var HOTELS = {
     'hyde-london-city': { name: 'Hyde London City', img: 'assets/img/hotel-hyde.jpg', address: '2 More London Riverside, Blackfriars, City of London, EC4R 3TE',
       rooms: [
@@ -341,6 +444,8 @@
   var adults = params.get('adults') || '2';
   var itemsParam = params.get('items') || '0-0:1';
   var email = params.get('email') || '';
+  var special = params.get('special') || '';
+  var wheelchair = params.get('wheelchair') === '1';
 
   if (!checkin || !checkout) {
     var today = new Date();
@@ -358,7 +463,81 @@
   document.getElementById('summaryAddress').textContent = hotel.address;
   document.getElementById('summaryCheckin').textContent = formatDate(checkin);
   document.getElementById('summaryCheckout').textContent = formatDate(checkout);
-  document.getElementById('discoverHotelName').textContent = hotel.name;
+  document.getElementById('mapHotelName').textContent = hotel.name;
+  var mapHotel = window.CityMap && CityMap.HOTELS.filter(function (h) { return h.slug === slug; })[0];
+  if (mapHotel && window.CityMap) {
+    CityMap.initVenuePreview('#venueMapPreview', { lat: mapHotel.lat, lng: mapHotel.lng, mapsQuery: hotel.address });
+  }
+
+  // ---- Cross-sell: shows, sports, restaurants, attractions near this hotel ----
+  document.getElementById('showsVenueName').textContent = hotel.name;
+  document.getElementById('sportsVenueName').textContent = hotel.name;
+  document.getElementById('diningVenueName').textContent = hotel.name;
+  document.getElementById('attractionsVenueName').textContent = hotel.name;
+
+  document.getElementById('showsScroll').innerHTML = SHOWS.map(function (s) {
+    return '' +
+      '<a class="show-card" href="' + s.href + '">' +
+        '<img src="' + s.img + '" alt="' + s.name.replace(/<[^>]+>/g, '') + '">' +
+        '<span class="show-card-badge">' + s.badge + '</span>' +
+        '<div class="show-card-body">' +
+          '<p class="show-card-tag">' + s.area + '</p>' +
+          '<h3>' + s.name + '</h3>' +
+          '<p class="show-card-dates">' + CLOCK_ICON + s.dates + '</p>' +
+          '<div class="promo-card-footer">' +
+            '<div class="promo-card-price"><span class="from">From</span><span class="amount">' + s.price + '</span><span class="unit">' + s.unit + '</span></div>' +
+            '<span class="btn btn--outline-white btn--sm">Book tickets</span>' +
+          '</div>' +
+        '</div>' +
+      '</a>';
+  }).join('');
+
+  var sportsNearby = window.SPORTS_DATA ? SPORTS_DATA.items.slice(0, 8) : [];
+  document.getElementById('sportsScroll').innerHTML = sportsNearby.map(function (s) {
+    var href = 'sport-detail.html?fixture=' + s.slug;
+    return '' +
+      '<article class="sport-card">' +
+        '<a href="' + href + '" class="sport-card-cat">' + s.competitionLabel + '</a>' +
+        '<h3><a href="' + href + '">' + s.name + '</a></h3>' +
+        '<p class="sport-card-meta">' + TROPHY_ICON + '<span>' + s.competitionLabel + '</span></p>' +
+        '<p class="sport-card-meta">' + PIN_ICON + '<span>' + s.venue + '</span></p>' +
+        '<div class="promo-card-footer">' +
+          '<div class="promo-card-price"><span class="from">From</span><span class="amount">&pound;' + s.price + '</span><span class="unit">pp</span></div>' +
+          '<a href="' + href + '" class="btn btn--outline-white btn--sm">Book Now</a>' +
+        '</div>' +
+      '</article>';
+  }).join('');
+
+  if (window.ATTRACTIONS_DATA) {
+    var categoryLabel = {};
+    ATTRACTIONS_DATA.categories.forEach(function (c) { categoryLabel[c.key] = c.label; });
+    function starString(rating) {
+      var full = Math.round(rating);
+      return new Array(full + 1).join('★') + new Array(6 - full).join('☆');
+    }
+    function priceLabel(p) { return p === 0 ? 'Free' : '£' + p; }
+    var attractionsNearby = ATTRACTIONS_DATA.items.slice(0, 3);
+    document.getElementById('attractionsGrid').innerHTML = attractionsNearby.map(function (n) {
+      var href = 'attraction-detail.html?attraction=' + n.slug;
+      return '' +
+        '<article class="attraction-card">' +
+          '<a class="attraction-card-media" href="' + href + '">' +
+            '<img src="' + n.img + '" alt="' + n.name + '">' +
+            '<span class="attraction-card-badge">' + n.badge + '</span>' +
+          '</a>' +
+          '<div class="attraction-card-body">' +
+            '<p class="attraction-card-cat">' + categoryLabel[n.category] + ' &middot; ' + n.durationLabel + '</p>' +
+            '<h3><a href="' + href + '">' + n.name + '</a></h3>' +
+            '<p class="attraction-card-rating"><span class="stars">' + starString(n.rating) + '</span> <strong>' + n.rating.toFixed(1) + '</strong> <span class="reviews">(' + n.reviews.toLocaleString() + ' reviews)</span></p>' +
+            '<p class="attraction-card-desc">' + n.desc + '</p>' +
+            '<div class="promo-card-footer">' +
+              '<div class="promo-card-price"><span class="from">' + (n.price === 0 ? 'Entry' : 'From') + '</span><span class="amount">' + priceLabel(n.price) + '</span>' + (n.price ? '<span class="unit">pp</span>' : '') + '</div>' +
+              '<a href="' + href + '" class="btn btn--outline-navy btn--sm">View Details</a>' +
+            '</div>' +
+          '</div>' +
+        '</article>';
+    }).join('');
+  }
 
   document.getElementById('confirmNumber').textContent = String(Math.floor(100000 + Math.random() * 899999));
   document.getElementById('confirmDate').textContent = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
@@ -383,21 +562,18 @@
     return (item.qty > 1 ? item.room.name.replace(/^1 x /, item.qty + ' x ') : item.room.name) + ' — ' + item.rate.label;
   }).join(', ');
 
-  var firstItem = items[0];
-  document.getElementById('voucherCard').innerHTML = '' +
-    '<h4>' + firstItem.room.name + '</h4>' +
-    '<p class="guest-room-rate">' + firstItem.rate.label + '</p>' +
-    '<div class="confirm-voucher-highlight">' +
-      '<span class="confirm-voucher-label">Welcome offer</span>' +
-      '<p>Sign up to OneCity Insider for 10% off your next stay in the City of London.</p>' +
-      '<p class="confirm-voucher-code">Code: <strong>ONECITY10</strong></p>' +
-    '</div>';
+  document.getElementById('specialRequestCard').innerHTML = '' +
+    '<p>' + (special ? special.replace(/</g, '&lt;') : 'No special requests added.') + '</p>' +
+    '<label class="details-checkbox"><input type="checkbox" disabled' + (wheelchair ? ' checked' : '') + '> Wheelchair accessibility requested</label>';
 
-  var subtotal = items.reduce(function (sum, item) { return sum + item.rate.price * item.qty * nights; }, 0);
-  var taxes = Math.round(subtotal * 0.12);
-  var total = subtotal + taxes;
+  var roomCost = items.reduce(function (sum, item) { return sum + item.rate.price * item.qty * nights; }, 0);
+  var taxes = Math.round(roomCost * 0.12);
+  var priceInclTax = roomCost + taxes;
+  var fee = Math.round(priceInclTax * 0.03);
+  var total = priceInclTax + fee;
+  document.getElementById('priceSubtotal').textContent = '£' + priceInclTax.toLocaleString();
+  document.getElementById('priceFee').textContent = '£' + fee.toLocaleString();
   document.getElementById('priceTotal').textContent = '£' + total.toLocaleString();
-  document.getElementById('vatNote').textContent = 'Includes taxes & charges: £' + taxes.toLocaleString();
 
   document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
 })();

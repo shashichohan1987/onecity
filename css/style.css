@@ -399,7 +399,7 @@ button { font-family: inherit; cursor: pointer; }
   width: 60px;
   height: 48px;
   border-radius: 12px;
-  border: none;
+  border: 1px solid rgba(10, 45, 80, 0.14);
   background: var(--cream);
   color: var(--navy);
   display: flex;
@@ -684,7 +684,7 @@ button { font-family: inherit; cursor: pointer; }
   gap: 32px;
   max-width: 1400px;
   margin: 0 auto;
-  padding: 0;
+  padding: 14px 0;
 }
 .tile-scroll--bleed {
   max-width: none;
@@ -856,7 +856,7 @@ button { font-family: inherit; cursor: pointer; }
   line-height: 1.6;
   color: rgba(10, 45, 80, 0.7);
   margin: 10px 0 0;
-  max-width: 560px;
+  max-width: 900px;
 }
 
 .promo-badge {
@@ -2467,6 +2467,9 @@ button { font-family: inherit; cursor: pointer; }
 .confirm-summary-hotel h3 { font-family: var(--font-sans); font-weight: 600; font-size: 18px; color: var(--navy); margin: 0 0 6px; }
 .confirm-summary-hotel p { font-size: 13px; color: rgba(10, 45, 80, 0.6); margin: 0; max-width: 320px; }
 .confirm-summary-dates { flex: 0 0 auto; width: 320px; margin-bottom: 0; }
+.confirm-summary-dates > div { background: var(--cream); border: 1px solid rgba(10, 45, 80, 0.08); }
+.confirm-summary-dates .guest-summary-label { display: flex; align-items: center; gap: 6px; }
+.confirm-summary-dates .guest-summary-date { font-weight: 700; font-size: 17px; }
 
 .confirm-total-box {
   display: flex;
@@ -3635,6 +3638,7 @@ button { font-family: inherit; cursor: pointer; }
 /* ---------- Hotel map: preview (book-city) ---------- */
 
 .map-section { padding-bottom: 0; position: relative; }
+#nearby-map.map-section { padding-bottom: 64px; }
 .map-preview-wrap {
   max-width: calc(1400px + var(--gutter) * 2);
   margin: 0 auto;

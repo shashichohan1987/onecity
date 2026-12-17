@@ -345,6 +345,8 @@
   var itemsParam = params.get('items') || '0-0:1';
   var guestName = params.get('name') || '';
   var guestEmail = params.get('email') || '';
+  var special = params.get('special') || '';
+  var wheelchair = params.get('wheelchair') || '0';
 
   if (!checkin || !checkout) {
     var today = new Date();
@@ -410,7 +412,7 @@
     if (!this.reportValidity()) return;
     var p = new URLSearchParams({
       hotel: slug, checkin: checkin, checkout: checkout, adults: adults, rooms: roomsCount,
-      items: itemsParam, name: guestName, email: guestEmail
+      items: itemsParam, name: guestName, email: guestEmail, special: special, wheelchair: wheelchair
     });
     window.location.href = 'booking-confirmation.html?' + p.toString();
   });

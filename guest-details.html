@@ -210,11 +210,12 @@
 
         <details class="guest-disclosure">
           <summary>Any special requests? <span class="guest-disclosure-icon">+</span></summary>
-          <textarea placeholder="Let the property know if you have any special requests"></textarea>
+          <textarea id="specialRequestInput" placeholder="Let the property know if you have any special requests"></textarea>
         </details>
         <details class="guest-disclosure">
           <summary>Any accessibility requests? <span class="guest-disclosure-icon">+</span></summary>
-          <textarea placeholder="Let the property know if you have any accessibility requests"></textarea>
+          <textarea id="accessibilityRequestInput" placeholder="Let the property know if you have any accessibility requests"></textarea>
+          <label class="details-checkbox" style="margin-top:10px;"><input type="checkbox" id="wheelchairCheckbox"> Wheelchair accessibility requested</label>
         </details>
       </div>
 
@@ -551,11 +552,14 @@
   nextBtn.addEventListener('click', function () {
     var form = document.getElementById('guestForm');
     if (!form.reportValidity()) return;
+    var specialText = [document.getElementById('specialRequestInput').value.trim(), document.getElementById('accessibilityRequestInput').value.trim()].filter(Boolean).join(' · ');
     var p = new URLSearchParams({
       hotel: slug, checkin: checkin, checkout: checkout, adults: adults, rooms: roomsCount,
       items: itemsParam,
       name: (document.getElementById('firstName').value.trim() + ' ' + document.getElementById('lastName').value.trim()).trim(),
       email: document.getElementById('email').value.trim(),
+      special: specialText,
+      wheelchair: document.getElementById('wheelchairCheckbox').checked ? '1' : '0',
       t: remaining
     });
     window.location.href = 'payment.html?' + p.toString();
